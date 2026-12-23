@@ -59,6 +59,8 @@ window.__inspect = () => {
   }
   nodes.rightTop = toSvg(sr.querySelector('.circle-container.individual-right-top > .circle'));
   nodes.rightBottom = toSvg(sr.querySelector('.circle-container.individual-right-bottom > .circle'));
+  nodes.leftTop = toSvg(sr.querySelector('.circle-container.individual-top:not(.individual-right-top) > .circle'));
+  nodes.leftBottom = toSvg(sr.querySelector('.circle-container.individual-bottom:not(.individual-right-bottom) > .circle'));
   const paths = [...flows.querySelectorAll('path[id]')].map(p => {
     const d = p.getAttribute('d');
     const len = p.getTotalLength();
@@ -138,7 +140,7 @@ def check(data, label):
                 if dist(pt, nc) < nr - 1.5:
                     issues.append(f'{p["id"]} enters {name} circle at sample {i}')
                     break
-        if p['id'] in ('grid','home-grid','battery-home','home-battery','solar'):
+        if p['id'] in ('grid','home-grid','battery-home','home-battery','solar','individual-top','individual-bottom'):
             ep = p['end']
             d = dist(ep, hc)
             if abs(d-hr) > 6:
@@ -193,6 +195,16 @@ SCENARIOS = {
             "home": {"name": "Dům"},
             "grid": {"entity": "sensor.grid_net_power_helper", "name": "Síť"},
             "battery": {"entity": "sensor.baterie_kw", "name": "Baterie"},
+        }
+    },
+    "solar_1ind_only": {
+        "entities": {
+            "inverter": {"entity": "sensor.inverter_power", "name": "Střídač"},
+            "home": {"name": "Dům"},
+            "solar": {"entity": "sensor.solar_plant_pv_power_helper", "name": "Boiler PV"},
+            "individual": [
+                {"entity": "sensor.heat_pump_power", "name": "Voda"}
+            ]
         }
     },
     "no_battery": {
